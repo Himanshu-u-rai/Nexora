@@ -93,7 +93,7 @@ export default function InvoiceRecordsScreen() {
         ListEmptyComponent={
           !loading ? (
             <EmptyState
-              icon="🧾"
+              icon="receipt-text-outline"
               title="No invoices yet"
               subtitle="Generate invoice from any order detail page"
             />

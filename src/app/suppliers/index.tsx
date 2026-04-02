@@ -140,10 +140,10 @@ export default function SuppliersScreen() {
         >
           <Text style={styles.name}>{item.name}</Text>
           {item.phone ? (
-            <Text style={styles.sub}>📞 {item.phone}</Text>
+            <Text style={styles.sub}>Phone: {item.phone}</Text>
           ) : null}
           {item.address ? (
-            <Text style={styles.sub}>📍 {item.address}</Text>
+            <Text style={styles.sub}>Address: {item.address}</Text>
           ) : null}
           <Text style={styles.openHint}>Open account history →</Text>
         </TouchableOpacity>
@@ -201,7 +201,7 @@ export default function SuppliersScreen() {
         }
         ListEmptyComponent={
           !loading ? (
-            <EmptyState icon="🚚" title="No suppliers" subtitle="Tap '+' to add a supplier" />
+            <EmptyState icon="truck-outline" title="No suppliers" subtitle="Tap '+' to add a supplier" />
           ) : null
         }
       />

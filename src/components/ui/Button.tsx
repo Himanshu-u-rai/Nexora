@@ -43,7 +43,7 @@ export default function Button({
     >
       {loading ? (
         <ActivityIndicator
-          color={variant === 'outline' ? '#1a56db' : '#fff'}
+          color={variant === 'outline' ? '#0f4c81' : '#fff'}
           size="small"
         />
       ) : (
@@ -62,28 +62,28 @@ export default function Button({
 
 const styles = StyleSheet.create({
   base: {
-    paddingVertical: 14,
+    paddingVertical: 13,
     paddingHorizontal: 20,
-    borderRadius: 10,
+    borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 50,
+    minHeight: 48,
   },
-  primary: { backgroundColor: '#1a56db' },
-  secondary: { backgroundColor: '#4b5563' },
-  danger: { backgroundColor: '#dc2626' },
+  primary: { backgroundColor: '#0f4c81' },
+  secondary: { backgroundColor: '#334155' },
+  danger: { backgroundColor: '#b42318' },
   outline: {
     backgroundColor: 'transparent',
-    borderWidth: 1.5,
-    borderColor: '#1a56db',
+    borderWidth: 1.25,
+    borderColor: '#0f4c81',
   },
   fullWidth: { width: '100%' },
   disabled: { opacity: 0.5 },
   label: {
     color: '#fff',
     fontWeight: '700',
-    fontSize: 15,
-    letterSpacing: 0.2,
+    fontSize: 14,
+    letterSpacing: 0.1,
   },
-  outlineLabel: { color: '#1a56db' },
+  outlineLabel: { color: '#0f4c81' },
 });

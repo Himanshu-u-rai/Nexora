@@ -125,16 +125,16 @@ export default function PurchaseDetailScreen() {
       {/* Invoice Document */}
       {purchase.invoiceUri && (
         <Card style={styles.docCard}>
-          <Text style={styles.docTitle}>📎 Attached Document</Text>
+          <Text style={styles.docTitle}>Attached Document</Text>
           <Text style={styles.docPath}>
             {purchase.invoiceUri.split('/').pop()}
           </Text>
-          <Button label="📤 Share Document" variant="outline" onPress={handleShare} fullWidth style={{ marginTop: 8 }} />
+          <Button label="Share Document" variant="outline" onPress={handleShare} fullWidth style={{ marginTop: 8 }} />
         </Card>
       )}
 
       <Button
-        label="🗑 Delete Purchase"
+        label="Delete Purchase"
         onPress={handleDelete}
         variant="danger"
         fullWidth

@@ -70,7 +70,7 @@ export default function PurchasesHistoryScreen() {
         ListEmptyComponent={
           !loading ? (
             <EmptyState
-              icon="📦"
+              icon="package-variant-closed"
               title="No purchase records"
               subtitle="Use '+ Add Purchase' to create your first purchase record"
             />

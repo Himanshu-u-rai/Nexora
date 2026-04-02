@@ -7,11 +7,11 @@ type BadgeProps = {
 };
 
 const colorMap = {
-  green: { bg: '#dcfce7', text: '#166534' },
-  yellow: { bg: '#fef9c3', text: '#854d0e' },
-  red: { bg: '#fee2e2', text: '#991b1b' },
-  blue: { bg: '#dbeafe', text: '#1e40af' },
-  gray: { bg: '#f3f4f6', text: '#374151' },
+  green: { bg: '#e9f7ef', text: '#146c43' },
+  yellow: { bg: '#fff4df', text: '#8a5b00' },
+  red: { bg: '#fdecec', text: '#9f1c1c' },
+  blue: { bg: '#e8f0f7', text: '#0f4c81' },
+  gray: { bg: '#eef2f6', text: '#334155' },
 };
 
 export default function Badge({ label, color = 'gray' }: BadgeProps) {
@@ -25,10 +25,10 @@ export default function Badge({ label, color = 'gray' }: BadgeProps) {
 
 const styles = StyleSheet.create({
   badge: {
-    paddingHorizontal: 10,
+    paddingHorizontal: 9,
     paddingVertical: 3,
-    borderRadius: 12,
+    borderRadius: 10,
     alignSelf: 'flex-start',
   },
-  text: { fontSize: 12, fontWeight: '700', letterSpacing: 0.3 },
+  text: { fontSize: 11, fontWeight: '700', letterSpacing: 0.2 },
 });

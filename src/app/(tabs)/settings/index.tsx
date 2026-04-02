@@ -56,7 +56,7 @@ export default function SettingsScreen() {
     setSaving(true);
     try {
       await updateProfile(profile);
-      Alert.alert('✅ Saved', 'Your profile has been updated');
+      Alert.alert('Saved', 'Your profile has been updated');
     } catch (e) {
       Alert.alert('Error', 'Could not save profile');
     } finally {
@@ -137,7 +137,7 @@ export default function SettingsScreen() {
       </Card>
 
       <Button
-        label="💾 Save Profile"
+        label="Save Profile"
         onPress={handleSave}
         loading={saving}
         fullWidth
@@ -159,7 +159,7 @@ export default function SettingsScreen() {
 
       {/* Info card */}
       <Card style={styles.infoCard}>
-        <Text style={styles.infoTitle}>ℹ️ About This Profile</Text>
+        <Text style={styles.infoTitle}>About This Profile</Text>
         <Text style={styles.infoText}>
           Your business details appear on invoices generated for shop orders.
           Make sure to add your name and contact info for professional invoices.

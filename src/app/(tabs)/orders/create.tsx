@@ -290,7 +290,7 @@ export default function CreateOrderScreen() {
                     {v.unit} · {formatCurrency(v.basePrice)}
                   </Text>
                 </View>
-                <Text style={styles.variantCheck}>{inCart ? '✅' : '➕'}</Text>
+                <Text style={styles.variantCheck}>{inCart ? 'Added' : 'Add'}</Text>
               </TouchableOpacity>
             );
           })
@@ -340,9 +340,7 @@ export default function CreateOrderScreen() {
               <Text style={styles.totalValue}>{formatCurrency(total)}</Text>
             </View>
             {selectedShop && (
-              <Text style={styles.shopSelected}>
-                🏪 {selectedShop.name}
-              </Text>
+              <Text style={styles.shopSelected}>Shop: {selectedShop.name}</Text>
             )}
           </Card>
 
@@ -405,7 +403,7 @@ const styles = StyleSheet.create({
   variantRowActive: { backgroundColor: '#eff6ff', borderRadius: 8, paddingHorizontal: 8 },
   variantName: { fontSize: 14, fontWeight: '700', color: '#111827' },
   variantSub: { fontSize: 12, color: '#6b7280', marginTop: 2 },
-  variantCheck: { fontSize: 20 },
+  variantCheck: { fontSize: 12, fontWeight: '700', color: '#0f4c81' },
   cartCard: { marginBottom: 8 },
   cartHeader: {
     flexDirection: 'row',

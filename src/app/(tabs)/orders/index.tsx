@@ -115,7 +115,7 @@ export default function OrdersScreen() {
       {showAgg && aggregated.length > 0 && (
         <Card style={styles.aggCard}>
           <Text style={styles.aggTitle}>
-            📊 Total Stock Needed — {formatDate(selectedDate)}
+            Total Stock Needed - {formatDate(selectedDate)}
           </Text>
           {aggregated.map((item) => (
             <View key={item.variantName} style={styles.aggRow}>
@@ -172,14 +172,14 @@ export default function OrdersScreen() {
               {formatDate(selectedDate)}
             </Text>
             <TouchableOpacity onPress={loadAggregated}>
-              <Text style={styles.aggBtn}>📊 Aggregate</Text>
+              <Text style={styles.aggBtn}>Aggregate</Text>
             </TouchableOpacity>
           </View>
         }
         ListEmptyComponent={
           !loading ? (
             <EmptyState
-              icon="📋"
+              icon="clipboard-text-outline"
               title="No orders in this filter"
               subtitle="Try changing filter or tap '+' to create an order"
             />

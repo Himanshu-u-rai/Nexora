@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import type { ComponentProps } from 'react';
 import {
   View,
   Text,
@@ -8,6 +9,7 @@ import {
   RefreshControl,
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { getTodayOrderStats } from '../../services/orderService';
 import { getTotalPendingFromShops } from '../../services/transactionService';
 import { getTotalOutstandingCrates } from '../../services/crateService';
@@ -23,14 +25,16 @@ type Stats = {
   pendingPayments: number;
 };
 
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
 function StatCard({
-  emoji,
+  icon,
   label,
   value,
   color,
   onPress,
 }: {
-  emoji: string;
+  icon: IconName;
   label: string;
   value: string;
   color: string;
@@ -42,7 +46,9 @@ function StatCard({
       onPress={onPress}
       activeOpacity={0.85}
     >
-      <Text style={styles.statEmoji}>{emoji}</Text>
+      <View style={styles.statIconWrap}>
+        <Ionicons name={icon} size={18} color={color} />
+      </View>
       <Text style={[styles.statValue, { color }]}>{value}</Text>
       <Text style={styles.statLabel}>{label}</Text>
     </TouchableOpacity>
@@ -121,7 +127,9 @@ export default function DashboardScreen() {
     >
       {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.greeting}>🥛 {ownerName ? `Hi, ${ownerName}!` : 'Good morning!'}</Text>
+        <Text style={styles.greeting}>
+          {ownerName ? `Welcome, ${ownerName}` : 'Welcome'}
+        </Text>
         <Text style={styles.date}>{formatDate(todayISO())}</Text>
       </View>
 
@@ -129,31 +137,31 @@ export default function DashboardScreen() {
       <Text style={styles.sectionTitle}>Today's Summary</Text>
       <View style={styles.statsGrid}>
         <StatCard
-          emoji="📋"
+          icon="receipt-outline"
           label="Total Orders"
           value={String(stats.totalOrders)}
-          color="#1a56db"
+          color="#0f4c81"
           onPress={() => router.push('/(tabs)/orders')}
         />
         <StatCard
-          emoji="🕐"
+          icon="time-outline"
           label="Pending Deliveries"
           value={String(stats.pendingOrders)}
-          color="#d97706"
+          color="#9a6700"
           onPress={() => router.push('/(tabs)/orders')}
         />
         <StatCard
-          emoji="🧺"
+          icon="cube-outline"
           label="Crates With You"
           value={String(stats.outstandingCrates)}
-          color={stats.outstandingCrates > 0 ? '#1d4ed8' : '#16a34a'}
+          color={stats.outstandingCrates > 0 ? '#0f4c81' : '#166534'}
           onPress={() => router.push('/suppliers/crates')}
         />
         <StatCard
-          emoji="💰"
+          icon="wallet-outline"
           label="Pending Payments"
           value={formatCurrency(stats.pendingPayments)}
-          color="#7c3aed"
+          color="#166534"
           onPress={() => router.push('/(tabs)/accounts')}
         />
       </View>
@@ -162,15 +170,15 @@ export default function DashboardScreen() {
       <Text style={styles.sectionTitle}>Quick Actions</Text>
       <View style={styles.actionsGrid}>
         {[
-          { emoji: '➕', label: 'New Order', route: '/(tabs)/orders/create' },
-          { emoji: '🏪', label: 'Shops', route: '/(tabs)/shops' },
-          { emoji: '📦', label: 'Inventory', route: '/(tabs)/inventory' },
-          { emoji: '🧺', label: 'Manage Crates', route: '/suppliers/crates' },
-          { emoji: '🧾', label: 'Accounts', route: '/(tabs)/accounts' },
-          { emoji: '🛒', label: 'Purchases', route: '/purchases' },
-          { emoji: '🧾', label: 'Invoices', route: '/invoices' },
-          { emoji: '🥛', label: 'Products', route: '/variants' },
-          { emoji: '🚚', label: 'Suppliers', route: '/suppliers' },
+          { icon: 'add-circle-outline' as IconName, label: 'New Order', route: '/(tabs)/orders/create' },
+          { icon: 'storefront-outline' as IconName, label: 'Shops', route: '/(tabs)/shops' },
+          { icon: 'archive-outline' as IconName, label: 'Inventory', route: '/(tabs)/inventory' },
+          { icon: 'albums-outline' as IconName, label: 'Manage Crates', route: '/suppliers/crates' },
+          { icon: 'wallet-outline' as IconName, label: 'Accounts', route: '/(tabs)/accounts' },
+          { icon: 'cart-outline' as IconName, label: 'Purchases', route: '/purchases' },
+          { icon: 'document-text-outline' as IconName, label: 'Invoices', route: '/invoices' },
+          { icon: 'flask-outline' as IconName, label: 'Products', route: '/variants' },
+          { icon: 'car-outline' as IconName, label: 'Suppliers', route: '/suppliers' },
         ].map((action) => (
           <TouchableOpacity
             key={action.label}
@@ -178,7 +186,9 @@ export default function DashboardScreen() {
             onPress={() => router.push(action.route as any)}
             activeOpacity={0.8}
           >
-            <Text style={styles.actionEmoji}>{action.emoji}</Text>
+            <View style={styles.actionIconWrap}>
+              <Ionicons name={action.icon} size={20} color="#0f4c81" />
+            </View>
             <Text style={styles.actionLabel}>{action.label}</Text>
           </TouchableOpacity>
         ))}
@@ -186,7 +196,7 @@ export default function DashboardScreen() {
 
       {/* Tip */}
       <Card style={styles.tipCard}>
-        <Text style={styles.tipTitle}>💡 Tip</Text>
+        <Text style={styles.tipTitle}>Planning Tip</Text>
         <Text style={styles.tipText}>
           Pull down to refresh the dashboard. Create tomorrow's orders today to
           plan your deliveries.
@@ -197,20 +207,20 @@ export default function DashboardScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f3f4f6' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
   content: { padding: 16 },
   header: {
-    backgroundColor: '#1a56db',
+    backgroundColor: '#0f4c81',
     borderRadius: 16,
     padding: 20,
     marginBottom: 20,
   },
-  greeting: { fontSize: 22, fontWeight: '800', color: '#fff', marginBottom: 4 },
-  date: { fontSize: 14, color: '#bfdbfe' },
+  greeting: { fontSize: 21, fontWeight: '800', color: '#fff', marginBottom: 4 },
+  date: { fontSize: 14, color: '#d7e8f5' },
   sectionTitle: {
     fontSize: 15,
-    fontWeight: '700',
-    color: '#374151',
+    fontWeight: '800',
+    color: '#0f172a',
     marginBottom: 12,
     marginTop: 4,
   },
@@ -222,18 +232,26 @@ const styles = StyleSheet.create({
   },
   statCard: {
     backgroundColor: '#fff',
-    borderRadius: 12,
+    borderRadius: 10,
     padding: 16,
     width: '47%',
-    borderLeftWidth: 4,
-    shadowColor: '#000',
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
-    elevation: 2,
+    borderLeftWidth: 3,
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
   },
-  statEmoji: { fontSize: 24, marginBottom: 8 },
+  statIconWrap: {
+    width: 32,
+    height: 32,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#f8fafc',
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+    marginBottom: 10,
+  },
   statValue: { fontSize: 22, fontWeight: '800', marginBottom: 2 },
-  statLabel: { fontSize: 12, color: '#6b7280', fontWeight: '600' },
+  statLabel: { fontSize: 12, color: '#64748b', fontWeight: '600' },
   actionsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -242,23 +260,36 @@ const styles = StyleSheet.create({
   },
   actionBtn: {
     backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 16,
+    borderRadius: 10,
+    padding: 14,
     width: '31%',
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
-    elevation: 2,
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
   },
-  actionEmoji: { fontSize: 28, marginBottom: 6 },
+  actionIconWrap: {
+    width: 34,
+    height: 34,
+    borderRadius: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#f8fafc',
+    borderWidth: 1,
+    borderColor: '#dbe3ec',
+    marginBottom: 8,
+  },
   actionLabel: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#374151',
+    color: '#334155',
     textAlign: 'center',
   },
-  tipCard: { backgroundColor: '#eff6ff', borderRadius: 12 },
-  tipTitle: { fontWeight: '700', color: '#1e40af', marginBottom: 6 },
-  tipText: { fontSize: 13, color: '#3b82f6', lineHeight: 18 },
+  tipCard: {
+    backgroundColor: '#f8fafc',
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+  },
+  tipTitle: { fontWeight: '800', color: '#0f4c81', marginBottom: 6 },
+  tipText: { fontSize: 13, color: '#475569', lineHeight: 18 },
 });

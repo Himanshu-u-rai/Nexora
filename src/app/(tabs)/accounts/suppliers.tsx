@@ -121,7 +121,7 @@ export default function SuppliersLedgerScreen() {
         >
           <Text style={styles.supName}>{item.name}</Text>
           {item.phone ? (
-            <Text style={styles.sub}>📞 {item.phone}</Text>
+            <Text style={styles.sub}>Phone: {item.phone}</Text>
           ) : null}
         </TouchableOpacity>
         <View style={styles.right}>
@@ -132,7 +132,7 @@ export default function SuppliersLedgerScreen() {
               ? `Owe ${formatCurrency(item.balance)}`
               : isReceivable
               ? `Supplier owes ${formatCurrency(Math.abs(item.balance))}`
-              : '✅ Paid';
+              : 'Settled';
             const color = isPayable ? '#dc2626' : isReceivable ? '#1d4ed8' : '#16a34a';
             return (
           <Text

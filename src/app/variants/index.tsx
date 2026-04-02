@@ -135,7 +135,7 @@ export default function VariantsScreen() {
         ListEmptyComponent={
           !loading ? (
             <EmptyState
-              icon="🥛"
+              icon="cup-outline"
               title="No products yet"
               subtitle="Tap '+' to add your first product"
             />

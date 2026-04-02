@@ -29,10 +29,10 @@ export default function RootLayout() {
     try {
       initDB();
       await bootstrapTenant();
-      console.log('✅ DB initialized');
+      console.log('DB initialized');
       setReady(true);
     } catch (e: any) {
-      console.error('❌ DB init failed:', e);
+      console.error('DB init failed:', e);
       setInitError(e?.message || 'Database initialization failed');
     } finally {
       await SplashScreen.hideAsync().catch(() => {});

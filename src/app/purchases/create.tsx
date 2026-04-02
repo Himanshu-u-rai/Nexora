@@ -186,7 +186,7 @@ export default function CreatePurchaseScreen() {
           price: getPriceNum(c),
         })),
       });
-      Alert.alert('✅ Purchase Saved', `Purchase #${id} recorded`, [
+      Alert.alert('Purchase Saved', `Purchase #${id} recorded`, [
         { text: 'OK', onPress: () => router.back() },
       ]);
     } catch (e: any) {
@@ -257,7 +257,9 @@ export default function CreatePurchaseScreen() {
                 <Text style={styles.variantName}>{v.name}</Text>
                 <Text style={styles.variantSub}>{v.unit} · {formatCurrency(v.basePrice)}</Text>
               </View>
-              <Text style={{ fontSize: 20 }}>{inCart ? '✅' : '➕'}</Text>
+              <Text style={{ fontSize: 12, fontWeight: '700', color: '#0f4c81' }}>
+                {inCart ? 'Added' : 'Add'}
+              </Text>
             </TouchableOpacity>
           );
         })}
@@ -288,11 +290,11 @@ export default function CreatePurchaseScreen() {
       <Text style={styles.sectionTitle}>4. Attach Invoice (Optional)</Text>
       <Card>
         <View style={styles.attachRow}>
-          <Button label="📷 Camera/Gallery" variant="outline" onPress={pickImage} style={{ flex: 1, marginRight: 8 }} />
-          <Button label="📄 PDF Document" variant="outline" onPress={pickDocument} style={{ flex: 1 }} />
+          <Button label="Attach Image" variant="outline" onPress={pickImage} style={{ flex: 1, marginRight: 8 }} />
+          <Button label="Attach PDF" variant="outline" onPress={pickDocument} style={{ flex: 1 }} />
         </View>
         {invoiceUri ? (
-          <Text style={styles.attachedText}>✅ {invoiceUri.split('/').pop()}</Text>
+          <Text style={styles.attachedText}>Attached: {invoiceUri.split('/').pop()}</Text>
         ) : null}
       </Card>
 

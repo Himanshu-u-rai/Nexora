@@ -94,7 +94,7 @@ export default function AccountsScreen() {
 
       {/* Shops Section */}
       <View style={styles.sectionHeader}>
-        <Text style={styles.sectionTitle}>🏪 Shop Receivables</Text>
+        <Text style={styles.sectionTitle}>Shop Receivables</Text>
         <TouchableOpacity onPress={() => router.push('/(tabs)/accounts/shops')}>
           <Text style={styles.seeAll}>See All →</Text>
         </TouchableOpacity>
@@ -113,7 +113,7 @@ export default function AccountsScreen() {
 
       {/* Suppliers Section */}
       <View style={styles.sectionHeader}>
-        <Text style={styles.sectionTitle}>🚚 Supplier Payables</Text>
+        <Text style={styles.sectionTitle}>Supplier Payables</Text>
         <TouchableOpacity
           onPress={() => router.push('/(tabs)/accounts/suppliers')}
         >

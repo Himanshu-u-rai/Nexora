@@ -180,8 +180,8 @@ export default function SupplierDetailScreen() {
       {/* Info */}
       <Card>
         <Text style={styles.name}>{supplier.name}</Text>
-        {supplier.phone ? <Text style={styles.sub}>📞 {supplier.phone}</Text> : null}
-        {supplier.address ? <Text style={styles.sub}>📍 {supplier.address}</Text> : null}
+        {supplier.phone ? <Text style={styles.sub}>Phone: {supplier.phone}</Text> : null}
+        {supplier.address ? <Text style={styles.sub}>Address: {supplier.address}</Text> : null}
         <View style={styles.balanceRow}>
           <Text style={styles.balanceLabel}>Opening Balance</Text>
           <Text style={[styles.balanceDirection, { color: supplierBalanceColor(openingBalance) }]}> 
@@ -239,7 +239,7 @@ export default function SupplierDetailScreen() {
 
       {/* Add Purchase */}
       <Button
-        label="➕ Add Purchase"
+        label="Add Purchase"
         onPress={() => router.push({ pathname: '/purchases/create', params: { supplierId: id } })}
         fullWidth
         style={{ marginBottom: 16 }}
@@ -313,7 +313,7 @@ export default function SupplierDetailScreen() {
                 <View>
                   <Text style={styles.purchaseDate}>{formatDate(p.date)}</Text>
                   <Text style={styles.purchaseSub}>Purchase #{p.id}</Text>
-                  {p.invoiceUri ? <Text style={styles.doc}>📎 Invoice attached</Text> : null}
+                  {p.invoiceUri ? <Text style={styles.doc}>Invoice attached</Text> : null}
                 </View>
                 <Text style={styles.purchaseAmt}>{formatCurrency(p.totalAmount)}</Text>
               </View>

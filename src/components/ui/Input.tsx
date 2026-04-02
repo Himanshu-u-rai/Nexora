@@ -25,7 +25,7 @@ export default function Input({
       {label && <Text style={styles.label}>{label}</Text>}
       <TextInput
         style={[styles.input, error ? styles.inputError : undefined]}
-        placeholderTextColor="#9ca3af"
+        placeholderTextColor="#94a3b8"
         {...props}
       />
       {error && <Text style={styles.error}>{error}</Text>}
@@ -38,20 +38,20 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#374151',
+    color: '#334155',
     marginBottom: 6,
   },
   input: {
-    borderWidth: 1.5,
-    borderColor: '#d1d5db',
-    borderRadius: 10,
+    borderWidth: 1.25,
+    borderColor: '#cbd5e1',
+    borderRadius: 8,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 15,
-    color: '#111827',
+    color: '#0f172a',
     backgroundColor: '#fff',
-    minHeight: 50,
+    minHeight: 48,
   },
-  inputError: { borderColor: '#dc2626' },
-  error: { fontSize: 12, color: '#dc2626', marginTop: 4 },
+  inputError: { borderColor: '#b42318' },
+  error: { fontSize: 12, color: '#b42318', marginTop: 4 },
 });

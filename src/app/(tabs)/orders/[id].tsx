@@ -104,7 +104,7 @@ export default function OrderDetailScreen() {
     try {
       const inv = await generateInvoice(orderId);
       setInvoice(inv);
-      Alert.alert('✅ Invoice Generated', 'PDF saved successfully', [
+      Alert.alert('Invoice Generated', 'PDF saved successfully', [
         {
           text: 'Share',
           onPress: () => shareInvoice(inv.filePath),
@@ -199,7 +199,7 @@ export default function OrderDetailScreen() {
       {/* Actions */}
       {order.status === 'draft' && (
         <Button
-          label="✏️ Edit Order"
+          label="Edit Order"
           onPress={() => router.push(`/(tabs)/orders/edit/${orderId}`)}
           variant="outline"
           fullWidth
@@ -209,7 +209,7 @@ export default function OrderDetailScreen() {
 
       {order.status === 'draft' && (
         <Button
-          label="✅ Mark as Delivered"
+          label="Mark as Delivered"
           onPress={handleDeliver}
           loading={delivering}
           fullWidth
@@ -218,7 +218,7 @@ export default function OrderDetailScreen() {
       )}
 
       <Button
-        label={invoice ? '📄 Regenerate Invoice' : '📄 Generate Invoice'}
+        label={invoice ? 'Regenerate Invoice' : 'Generate Invoice'}
         onPress={handleGenerateInvoice}
         loading={generating}
         variant={invoice ? 'secondary' : 'primary'}
@@ -228,7 +228,7 @@ export default function OrderDetailScreen() {
 
       {invoice && (
         <Button
-          label="📤 Share Invoice"
+          label="Share Invoice"
           onPress={() => shareInvoice(invoice.filePath)}
           variant="outline"
           fullWidth
@@ -238,7 +238,7 @@ export default function OrderDetailScreen() {
 
       {order.status === 'draft' && (
         <Button
-          label="🗑 Delete Order"
+          label="Delete Order"
           onPress={handleDelete}
           variant="danger"
           fullWidth

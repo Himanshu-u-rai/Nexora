@@ -10,6 +10,7 @@ import {
   RefreshControl,
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useInventoryStore } from '../../../store/inventoryStore';
 import {
   InventoryItem,
@@ -195,7 +196,7 @@ export default function InventoryScreen() {
               filter === 'low' && styles.filterTabTextActive,
             ]}
           >
-            ⚠️ Low Stock ({lowStockItems.length})
+            Low Stock ({lowStockItems.length})
           </Text>
         </TouchableOpacity>
       </View>
@@ -214,7 +215,12 @@ export default function InventoryScreen() {
               style={styles.manageBtn}
               onPress={() => router.push('/variants' as any)}
             >
-              <Text style={styles.manageBtnIcon}>🥛</Text>
+              <MaterialCommunityIcons
+                name="cup-outline"
+                size={24}
+                color="#1a56db"
+                style={styles.manageBtnIcon}
+              />
               <View>
                 <Text style={styles.manageBtnTitle}>Manage Products</Text>
                 <Text style={styles.manageBtnSub}>Add, edit, or remove product variants</Text>
@@ -225,7 +231,12 @@ export default function InventoryScreen() {
               style={styles.purchaseBtn}
               onPress={() => router.push('/purchases/create' as any)}
             >
-              <Text style={styles.manageBtnIcon}>🚚</Text>
+              <MaterialCommunityIcons
+                name="truck-outline"
+                size={24}
+                color="#16a34a"
+                style={styles.manageBtnIcon}
+              />
               <View>
                 <Text style={styles.purchaseBtnTitle}>Record Purchase</Text>
                 <Text style={styles.manageBtnSub}>Buy stock from supplier</Text>
@@ -238,12 +249,12 @@ export default function InventoryScreen() {
           !loading ? (
             <View>
               <EmptyState
-                icon="📦"
+                icon="package-variant-closed"
                 title="No inventory data"
                 subtitle="Add products first, then purchase stock from suppliers"
               />
               <Button
-                label="🥛 Add Your First Product"
+                label="Add Your First Product"
                 onPress={() => router.push('/variants' as any)}
                 fullWidth
                 style={{ marginTop: 16 }}
@@ -267,10 +278,10 @@ export default function InventoryScreen() {
           <View style={styles.modalBox}>
             <Text style={styles.modalTitle}>
               {modal.type === 'add'
-                ? '➕ Add Stock'
+                ? 'Add Stock'
                 : modal.type === 'discard'
-                ? '🗑️ Discard Stock'
-                : '⚙️ Set Threshold'}
+                ? 'Discard Stock'
+                : 'Set Threshold'}
             </Text>
             <Text style={styles.modalSubtitle}>
               {modal.item?.variantName}
@@ -404,7 +415,7 @@ const styles = StyleSheet.create({
     borderColor: '#dbeafe',
     gap: 12,
   },
-  manageBtnIcon: { fontSize: 28 },
+  manageBtnIcon: {},
   manageBtnTitle: { fontSize: 14, fontWeight: '700', color: '#1a56db' },
   manageBtnSub: { fontSize: 11, color: '#9ca3af', marginTop: 1 },
   manageBtnArrow: { fontSize: 24, color: '#9ca3af', marginLeft: 'auto' },

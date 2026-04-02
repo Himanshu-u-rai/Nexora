@@ -129,13 +129,13 @@ export default function ShopsScreen() {
         >
           <Text style={styles.shopName}>{item.name}</Text>
           {item.phone ? (
-            <Text style={styles.shopSub}>📞 {item.phone}</Text>
+            <Text style={styles.shopSub}>Phone: {item.phone}</Text>
           ) : null}
           {item.contactName ? (
             <Text style={styles.shopSub}>Retailer: {item.contactName}</Text>
           ) : null}
           {item.address ? (
-            <Text style={styles.shopSub}>📍 {item.address}</Text>
+            <Text style={styles.shopSub}>Address: {item.address}</Text>
           ) : null}
           <Text style={styles.openHint}>Open account history →</Text>
         </TouchableOpacity>
@@ -192,7 +192,7 @@ export default function ShopsScreen() {
         ListEmptyComponent={
           !loading ? (
             <EmptyState
-              icon="🏪"
+              icon="store-outline"
               title="No shops yet"
               subtitle="Tap '+' below to add your first shop"
             />

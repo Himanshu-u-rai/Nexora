@@ -121,7 +121,7 @@ export default function ShopsLedgerScreen() {
         >
           <Text style={styles.shopName}>{item.name}</Text>
           {item.phone ? (
-            <Text style={styles.sub}>📞 {item.phone}</Text>
+            <Text style={styles.sub}>Phone: {item.phone}</Text>
           ) : null}
         </TouchableOpacity>
         <View style={styles.right}>
@@ -132,7 +132,7 @@ export default function ShopsLedgerScreen() {
               ? `Owes ${formatCurrency(item.balance)}`
               : isPayable
               ? `You owe ${formatCurrency(Math.abs(item.balance))}`
-              : '✅ Clear';
+              : 'Clear';
             const color = isReceivable ? '#dc2626' : isPayable ? '#d97706' : '#16a34a';
             return (
           <Text

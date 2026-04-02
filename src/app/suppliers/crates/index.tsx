@@ -82,7 +82,7 @@ export default function SupplierCratesOverviewScreen() {
         ListEmptyComponent={
           !loading ? (
             <EmptyState
-              icon="🧺"
+              icon="basket-outline"
               title="No suppliers yet"
               subtitle="Add suppliers to start crate tracking"
             />

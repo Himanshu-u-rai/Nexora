@@ -172,9 +172,9 @@ export default function ShopDetailScreen() {
         {shop.contactName ? (
           <Text style={styles.shopSub}>Retailer: {shop.contactName}</Text>
         ) : null}
-        {shop.phone ? <Text style={styles.shopSub}>📞 {shop.phone}</Text> : null}
+        {shop.phone ? <Text style={styles.shopSub}>Phone: {shop.phone}</Text> : null}
         {shop.address ? (
-          <Text style={styles.shopSub}>📍 {shop.address}</Text>
+          <Text style={styles.shopSub}>Address: {shop.address}</Text>
         ) : null}
         <View style={styles.balanceRow}>
           <Text style={styles.balanceLabel}>Opening Balance</Text>
