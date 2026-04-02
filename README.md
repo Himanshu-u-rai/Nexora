@@ -89,6 +89,21 @@ src/
 - Tenant model isolates records per business account.
 - Migrations are handled in startup DB initialization.
 
+## App Integrity Guard
+
+- Production startup now performs integrity checks before DB/app bootstrap.
+- Local checks validate app identity:
+	- Android package / iOS bundle id
+	- EAS project id
+- If checks fail, the app is blocked with an integrity-failed screen.
+- Optional server verification hook is implemented in:
+	- `src/services/securityService.ts`
+
+To enable stronger validation (recommended):
+
+- Configure a backend endpoint in `INTEGRITY_ENDPOINT` inside `src/services/securityService.ts`.
+- Verify Play Integrity / Apple App Attest verdict on server and return `{ valid: true }` only for trusted builds.
+
 ## GitHub Push (Nexora)
 
 Repository target:

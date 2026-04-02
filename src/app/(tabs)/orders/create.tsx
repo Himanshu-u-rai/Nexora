@@ -358,7 +358,7 @@ export default function CreateOrderScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f3f4f6' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
   content: { padding: 16 },
   sectionTitle: {
     fontSize: 15,
@@ -375,11 +375,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 9,
     borderRadius: 20,
-    backgroundColor: '#f3f4f6',
+    backgroundColor: '#f1f5f9',
     borderWidth: 1.5,
     borderColor: '#d1d5db',
   },
-  chipActive: { backgroundColor: '#1a56db', borderColor: '#1a56db' },
+  chipActive: { backgroundColor: '#0f4c81', borderColor: '#0f4c81' },
   chipText: { fontSize: 13, fontWeight: '700', color: '#374151' },
   chipTextActive: { color: '#fff' },
   dateRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
@@ -387,7 +387,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 9,
     borderRadius: 20,
-    backgroundColor: '#f3f4f6',
+    backgroundColor: '#f1f5f9',
     borderWidth: 1.5,
     borderColor: '#d1d5db',
   },
@@ -398,7 +398,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#f3f4f6',
+    borderBottomColor: '#f1f5f9',
   },
   variantRowActive: { backgroundColor: '#eff6ff', borderRadius: 8, paddingHorizontal: 8 },
   variantName: { fontSize: 14, fontWeight: '700', color: '#111827' },
@@ -416,13 +416,13 @@ const styles = StyleSheet.create({
   cartSubtotal: {
     textAlign: 'right',
     fontSize: 13,
-    color: '#1a56db',
+    color: '#0f4c81',
     fontWeight: '700',
     marginTop: 4,
   },
   totalCard: { backgroundColor: '#eff6ff', marginBottom: 16 },
   totalRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   totalLabel: { fontSize: 16, fontWeight: '700', color: '#374151' },
-  totalValue: { fontSize: 22, fontWeight: '800', color: '#1a56db' },
+  totalValue: { fontSize: 22, fontWeight: '800', color: '#0f4c81' },
   shopSelected: { fontSize: 13, color: '#6b7280', marginTop: 6 },
 });

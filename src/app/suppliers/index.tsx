@@ -246,7 +246,7 @@ export default function SuppliersScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f3f4f6' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
   list: { padding: 16, paddingBottom: 90 },
   headerActions: { flexDirection: 'row', marginBottom: 12 },
   row: { flexDirection: 'row', justifyContent: 'space-between' },
@@ -262,9 +262,9 @@ const styles = StyleSheet.create({
   delBtnText: { color: '#991b1b', fontSize: 12, fontWeight: '700' },
   fab: {
     position: 'absolute', bottom: 24, right: 20,
-    backgroundColor: '#1a56db', width: 58, height: 58,
+    backgroundColor: '#0f4c81', width: 58, height: 58,
     borderRadius: 29, alignItems: 'center', justifyContent: 'center',
-    shadowColor: '#1a56db', shadowOpacity: 0.4, shadowRadius: 8, elevation: 8,
+    shadowColor: '#0f4c81', shadowOpacity: 0.4, shadowRadius: 8, elevation: 8,
   },
   fabText: { color: '#fff', fontSize: 30, lineHeight: 34 },
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' },

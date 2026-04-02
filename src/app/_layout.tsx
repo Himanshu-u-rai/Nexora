@@ -10,6 +10,7 @@ import { Slot, useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { initDB } from '../db/db';
 import { useGlobalStore } from '../store/globalStore';
+import { verifyAppIntegrity } from '../services/securityService';
 
 // Keep splash screen visible while we initialize the DB
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -17,6 +18,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 export default function RootLayout() {
   const [ready, setReady] = useState(false);
   const [initError, setInitError] = useState<string | null>(null);
+  const [integrityError, setIntegrityError] = useState<string | null>(null);
   const router = useRouter();
   const segments = useSegments();
   const bootstrapTenant = useGlobalStore((state) => state.bootstrapTenant);
@@ -26,7 +28,16 @@ export default function RootLayout() {
   const bootstrap = useCallback(async () => {
     setReady(false);
     setInitError(null);
+    setIntegrityError(null);
     try {
+      const integrityStatus = await verifyAppIntegrity();
+      if (!integrityStatus.ok) {
+        setIntegrityError(
+          integrityStatus.reason || 'App integrity verification failed.'
+        );
+        return;
+      }
+
       initDB();
       await bootstrapTenant();
       console.log('DB initialized');
@@ -66,10 +77,25 @@ export default function RootLayout() {
     );
   }
 
+  if (integrityError) {
+    return (
+      <View style={styles.loading}>
+        <Text style={styles.errorTitle}>App integrity check failed</Text>
+        <Text style={styles.errorSub}>{integrityError}</Text>
+        <Text style={styles.integrityHint}>
+          Install only the official Nexora build from a trusted source.
+        </Text>
+        <TouchableOpacity style={styles.retryBtn} onPress={bootstrap}>
+          <Text style={styles.retryText}>Retry Check</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
+
   if (!ready || !tenantHydrated) {
     return (
       <View style={styles.loading}>
-        <ActivityIndicator size="large" color="#1a56db" />
+        <ActivityIndicator size="large" color="#0f4c81" />
       </View>
     );
   }
@@ -82,7 +108,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#f3f4f6',
+    backgroundColor: '#f1f5f9',
   },
   errorTitle: {
     fontSize: 18,
@@ -98,7 +124,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   retryBtn: {
-    backgroundColor: '#1a56db',
+    backgroundColor: '#0f4c81',
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 8,
@@ -106,5 +132,13 @@ const styles = StyleSheet.create({
   retryText: {
     color: '#fff',
     fontWeight: '700',
+  },
+  integrityHint: {
+    fontSize: 12,
+    color: '#64748b',
+    marginTop: 8,
+    marginBottom: 16,
+    textAlign: 'center',
+    paddingHorizontal: 24,
   },
 });

@@ -105,7 +105,7 @@ export default function InvoiceRecordsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f3f4f6' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
   list: { padding: 16, paddingBottom: 24 },
   card: { marginBottom: 10 },
   row: {
@@ -116,6 +116,6 @@ const styles = StyleSheet.create({
   right: { alignItems: 'flex-end', gap: 6, marginLeft: 8 },
   title: { fontSize: 15, fontWeight: '700', color: '#111827' },
   sub: { fontSize: 12, color: '#6b7280', marginTop: 2 },
-  amount: { fontSize: 15, fontWeight: '800', color: '#1a56db' },
+  amount: { fontSize: 15, fontWeight: '800', color: '#0f4c81' },
   actionsRow: { flexDirection: 'row', marginTop: 10 },
 });

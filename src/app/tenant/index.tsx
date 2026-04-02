@@ -265,14 +265,14 @@ export default function TenantSelectionScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f3f4f6' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
   list: { padding: 16, paddingBottom: 24 },
   headerCard: { marginBottom: 10 },
   brandBlock: { marginBottom: 8 },
   headerTitle: { fontSize: 18, fontWeight: '800', color: '#111827' },
   headerSub: { fontSize: 13, color: '#6b7280', marginTop: 4, marginBottom: 12 },
   tenantCard: { marginBottom: 8 },
-  selectedCard: { borderWidth: 1.5, borderColor: '#1a56db' },
+  selectedCard: { borderWidth: 1.5, borderColor: '#0f4c81' },
   tenantRow: {
     flexDirection: 'row',
     alignItems: 'center',

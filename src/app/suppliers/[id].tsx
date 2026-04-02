@@ -382,7 +382,7 @@ export default function SupplierDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f3f4f6' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
   content: { padding: 16 },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   name: { fontSize: 20, fontWeight: '800', color: '#111827', marginBottom: 4 },
@@ -410,7 +410,7 @@ const styles = StyleSheet.create({
   purchaseRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   purchaseDate: { fontSize: 14, fontWeight: '700', color: '#111827' },
   purchaseSub: { fontSize: 12, color: '#6b7280', marginTop: 2 },
-  purchaseAmt: { fontSize: 16, fontWeight: '800', color: '#1a56db' },
+  purchaseAmt: { fontSize: 16, fontWeight: '800', color: '#0f4c81' },
   doc: { fontSize: 11, color: '#6b7280', marginTop: 2 },
   summaryRow: {
     flexDirection: 'row',
@@ -435,6 +435,6 @@ const styles = StyleSheet.create({
   productName: { fontSize: 14, fontWeight: '700', color: '#111827' },
   productSub: { fontSize: 12, color: '#6b7280', marginTop: 3 },
   productRight: { alignItems: 'flex-end', gap: 6 },
-  productAmt: { fontSize: 14, fontWeight: '800', color: '#1a56db' },
+  productAmt: { fontSize: 14, fontWeight: '800', color: '#0f4c81' },
   emptyText: { color: '#9ca3af', textAlign: 'center' },
 });

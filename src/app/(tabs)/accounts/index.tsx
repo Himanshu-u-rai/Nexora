@@ -136,7 +136,7 @@ export default function AccountsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f3f4f6' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
   content: { padding: 16 },
   summaryRow: { flexDirection: 'row', gap: 12, marginBottom: 20 },
   summaryCard: { flex: 1 },
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   sectionTitle: { fontSize: 15, fontWeight: '700', color: '#374151' },
-  seeAll: { fontSize: 13, color: '#1a56db', fontWeight: '700' },
+  seeAll: { fontSize: 13, color: '#0f4c81', fontWeight: '700' },
   ledgerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',

@@ -82,11 +82,11 @@ export default function PurchasesHistoryScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f3f4f6' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
   list: { padding: 16, paddingBottom: 24 },
   card: { marginBottom: 8 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   supplier: { fontSize: 15, fontWeight: '700', color: '#111827' },
   sub: { fontSize: 12, color: '#6b7280', marginTop: 2 },
-  amount: { fontSize: 16, fontWeight: '800', color: '#1a56db', marginLeft: 8 },
+  amount: { fontSize: 16, fontWeight: '800', color: '#0f4c81', marginLeft: 8 },
 });

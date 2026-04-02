@@ -249,7 +249,7 @@ export default function SupplierCrateLedgerScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f3f4f6' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
   content: { padding: 16 },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   notFound: { marginBottom: 12, color: '#6b7280' },

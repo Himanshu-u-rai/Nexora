@@ -5,7 +5,6 @@ import {
   ScrollView,
   StyleSheet,
   Alert,
-  TouchableOpacity,
 } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { getProfile, updateProfile, UserProfile } from '../../../services/settingsService';
@@ -168,16 +167,25 @@ export default function SettingsScreen() {
 
       {/* App info */}
       <View style={styles.appInfo}>
-        <BrandLogo size={38} />
+        <View style={styles.brandRow}>
+          <BrandLogo size={38} />
+        </View>
         <Text style={styles.appVersion}>Version 1.0.0</Text>
         <Text style={styles.appSub}>Offline-first • All data stored locally</Text>
+        <Button
+          label="Developer Details"
+          variant="outline"
+          onPress={() => router.push('/(tabs)/settings/developer')}
+          style={styles.devBtn}
+          fullWidth
+        />
       </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f3f4f6' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
   content: { padding: 16, paddingBottom: 40 },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   header: {
@@ -189,11 +197,11 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: '#1a56db',
+    backgroundColor: '#0f4c81',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,
-    shadowColor: '#1a56db',
+    shadowColor: '#0f4c81',
     shadowOpacity: 0.35,
     shadowRadius: 12,
     elevation: 8,
@@ -238,10 +246,20 @@ const styles = StyleSheet.create({
   },
   appInfo: {
     alignItems: 'center',
+    width: '100%',
     marginTop: 24,
     paddingTop: 16,
     borderTopWidth: 1,
     borderTopColor: '#e5e7eb',
+  },
+  brandRow: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  devBtn: {
+    marginTop: 14,
   },
   appVersion: {
     fontSize: 13,

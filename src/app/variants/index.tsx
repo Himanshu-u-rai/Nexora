@@ -214,7 +214,7 @@ export default function VariantsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f3f4f6' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
   list: { padding: 16, paddingBottom: 90 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   info: { flex: 1 },
@@ -227,9 +227,9 @@ const styles = StyleSheet.create({
   delBtnText: { color: '#991b1b', fontSize: 13, fontWeight: '700' },
   fab: {
     position: 'absolute', bottom: 24, right: 20,
-    backgroundColor: '#1a56db', width: 58, height: 58,
+    backgroundColor: '#0f4c81', width: 58, height: 58,
     borderRadius: 29, alignItems: 'center', justifyContent: 'center',
-    shadowColor: '#1a56db', shadowOpacity: 0.4, shadowRadius: 8, elevation: 8,
+    shadowColor: '#0f4c81', shadowOpacity: 0.4, shadowRadius: 8, elevation: 8,
   },
   fabText: { color: '#fff', fontSize: 30, lineHeight: 34 },
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' },
@@ -237,8 +237,8 @@ const styles = StyleSheet.create({
   modalTitle: { fontSize: 18, fontWeight: '800', color: '#111827', marginBottom: 20 },
   unitLabel: { fontSize: 13, fontWeight: '600', color: '#374151', marginBottom: 8 },
   unitChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 14 },
-  unitChip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16, backgroundColor: '#f3f4f6', borderWidth: 1, borderColor: '#d1d5db' },
-  unitChipActive: { backgroundColor: '#1a56db', borderColor: '#1a56db' },
+  unitChip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16, backgroundColor: '#f1f5f9', borderWidth: 1, borderColor: '#d1d5db' },
+  unitChipActive: { backgroundColor: '#0f4c81', borderColor: '#0f4c81' },
   unitChipText: { fontSize: 13, color: '#374151', fontWeight: '600' },
   unitChipTextActive: { color: '#fff' },
   modalBtns: { flexDirection: 'row', marginTop: 8 },

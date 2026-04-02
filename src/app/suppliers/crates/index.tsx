@@ -94,7 +94,7 @@ export default function SupplierCratesOverviewScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f3f4f6' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
   list: { padding: 16, paddingBottom: 24 },
   summaryCard: { marginBottom: 12, backgroundColor: '#eff6ff' },
   summaryLabel: { fontSize: 13, color: '#1e3a8a', fontWeight: '700' },

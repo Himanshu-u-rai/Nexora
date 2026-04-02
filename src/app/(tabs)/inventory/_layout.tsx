@@ -4,9 +4,9 @@ export default function InventoryLayout() {
   return (
     <Stack
       screenOptions={{
-        headerStyle: { backgroundColor: '#1a56db' },
+        headerStyle: { backgroundColor: '#0f4c81' },
         headerTintColor: '#fff',
-        headerTitleStyle: { fontWeight: '700' },
+        headerTitleStyle: { fontWeight: '700', fontSize: 16 },
       }}
     >
       <Stack.Screen name="index" options={{ title: 'Inventory' }} />

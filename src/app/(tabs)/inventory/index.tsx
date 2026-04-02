@@ -218,7 +218,7 @@ export default function InventoryScreen() {
               <MaterialCommunityIcons
                 name="cup-outline"
                 size={24}
-                color="#1a56db"
+                color="#0f4c81"
                 style={styles.manageBtnIcon}
               />
               <View>
@@ -340,7 +340,7 @@ export default function InventoryScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f3f4f6' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
   filterTabs: {
     flexDirection: 'row',
     backgroundColor: '#fff',
@@ -354,9 +354,9 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 8,
     alignItems: 'center',
-    backgroundColor: '#f3f4f6',
+    backgroundColor: '#f1f5f9',
   },
-  filterTabActive: { backgroundColor: '#1a56db' },
+  filterTabActive: { backgroundColor: '#0f4c81' },
   filterTabText: { fontSize: 13, fontWeight: '700', color: '#6b7280' },
   filterTabTextActive: { color: '#fff' },
   list: { padding: 16 },
@@ -382,7 +382,7 @@ const styles = StyleSheet.create({
   },
   smallBtnDangerText: { color: '#b91c1c', fontSize: 13, fontWeight: '700' },
   smallBtnGray: {
-    backgroundColor: '#f3f4f6',
+    backgroundColor: '#f1f5f9',
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: 8,
@@ -416,7 +416,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   manageBtnIcon: {},
-  manageBtnTitle: { fontSize: 14, fontWeight: '700', color: '#1a56db' },
+  manageBtnTitle: { fontSize: 14, fontWeight: '700', color: '#0f4c81' },
   manageBtnSub: { fontSize: 11, color: '#9ca3af', marginTop: 1 },
   manageBtnArrow: { fontSize: 24, color: '#9ca3af', marginLeft: 'auto' },
   purchaseBtn: {
@@ -433,9 +433,9 @@ const styles = StyleSheet.create({
   purchaseBtnTitle: { fontSize: 14, fontWeight: '700', color: '#16a34a' },
   fab: {
     position: 'absolute', bottom: 24, right: 20,
-    backgroundColor: '#1a56db', width: 58, height: 58,
+    backgroundColor: '#0f4c81', width: 58, height: 58,
     borderRadius: 29, alignItems: 'center', justifyContent: 'center',
-    shadowColor: '#1a56db', shadowOpacity: 0.4, shadowRadius: 8, elevation: 8,
+    shadowColor: '#0f4c81', shadowOpacity: 0.4, shadowRadius: 8, elevation: 8,
   },
   fabText: { color: '#fff', fontSize: 30, lineHeight: 34 },
 });

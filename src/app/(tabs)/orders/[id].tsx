@@ -250,7 +250,7 @@ export default function OrderDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f3f4f6' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
   content: { padding: 16 },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   row: {
@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#f3f4f6',
+    borderBottomColor: '#f1f5f9',
   },
   itemName: { fontSize: 14, fontWeight: '700', color: '#111827' },
   itemSub: { fontSize: 12, color: '#6b7280', marginTop: 2 },
@@ -284,6 +284,6 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   totalLabel: { fontSize: 15, fontWeight: '700', color: '#374151' },
-  totalValue: { fontSize: 18, fontWeight: '800', color: '#1a56db' },
+  totalValue: { fontSize: 18, fontWeight: '800', color: '#0f4c81' },
   actionBtn: { marginBottom: 12 },
 });

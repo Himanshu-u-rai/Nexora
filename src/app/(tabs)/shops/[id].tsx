@@ -341,7 +341,7 @@ export default function ShopDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f3f4f6' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
   content: { padding: 16 },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   shopName: { fontSize: 20, fontWeight: '800', color: '#111827', marginBottom: 4 },
@@ -396,5 +396,5 @@ const styles = StyleSheet.create({
   orderTitle: { fontSize: 14, fontWeight: '700', color: '#111827' },
   orderSub: { fontSize: 12, color: '#6b7280', marginTop: 2 },
   orderRight: { alignItems: 'flex-end', gap: 6 },
-  orderAmount: { fontSize: 14, fontWeight: '800', color: '#1a56db' },
+  orderAmount: { fontSize: 14, fontWeight: '800', color: '#0f4c81' },
 });

@@ -246,7 +246,7 @@ export default function ShopsLedgerScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f3f4f6' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
   list: { padding: 16 },
   header: {
     fontSize: 15,
