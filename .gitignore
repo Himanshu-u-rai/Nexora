@@ -1,0 +1,29 @@
+node_modules
+
+# Expo / local tooling artifacts
+.expo/
+.playwright-mcp/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+web-build/
+coverage/
+
+# Platform build folders
+android/app/build/
+ios/build/
+android-build/*.apk
+
+# Env files
+.env
+.env.*
+
+# OS/editor files
+.DS_Store
+.idea/

@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Nexora",
+    "slug": "nexora-app",
+    "version": "1.0.0",
+    "sdkVersion": "54.0.0",
+    "icon": "./assets/branding/app-icon.png",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/branding/logo-mark.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1a56db"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nexora.app"
+    },
+    "android": {
+      "package": "com.nexora.app",
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Nexora to access your photos for attaching invoices."
+        }
+      ]
+    ],
+    "scheme": "nexora",
+    "web": {
+      "favicon": "./assets/branding/favicon.png"
+    },
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "f7a998ba-0065-4824-985d-7f9399bd84c7"
+      }
+    },
+    "owner": "sunnybunny"
+  }
+}
