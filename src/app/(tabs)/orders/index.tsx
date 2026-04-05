@@ -38,7 +38,7 @@ export default function OrdersScreen() {
   useFocusEffect(
     useCallback(() => {
       fetchOrdersByDate(selectedDate);
-    }, [selectedDate])
+    }, [selectedDate, fetchOrdersByDate])
   );
 
   const loadAggregated = async () => {

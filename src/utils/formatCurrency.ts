@@ -1,10 +1,12 @@
 export function formatCurrency(amount: number): string {
-  return `₹${amount.toFixed(2)}`;
+  const safe = Number.isFinite(amount) ? amount : 0;
+  return `₹${safe.toFixed(2)}`;
 }
 
 export function formatCurrencyShort(amount: number): string {
-  if (Math.abs(amount) >= 1000) {
-    return `₹${(amount / 1000).toFixed(1)}k`;
+  const safe = Number.isFinite(amount) ? amount : 0;
+  if (Math.abs(safe) >= 1000) {
+    return `₹${(safe / 1000).toFixed(1)}k`;
   }
-  return `₹${amount.toFixed(0)}`;
+  return `₹${safe.toFixed(0)}`;
 }

@@ -234,8 +234,25 @@ export default function CreatePurchaseScreen() {
       {/* Date */}
       <Text style={styles.sectionTitle}>2. Date</Text>
       <Card>
+        <View style={styles.dateRow}>
+          {[
+            { label: 'Today', value: todayISO() },
+            { label: 'Yesterday', value: dayjs().subtract(1, 'day').format('YYYY-MM-DD') },
+          ].map((d) => (
+            <TouchableOpacity
+              key={d.value}
+              style={[styles.chip, date === d.value && styles.chipActive]}
+              onPress={() => setDate(d.value)}
+            >
+              <Text style={[styles.chipText, date === d.value && styles.chipTextActive]}>
+                {d.label}
+              </Text>
+            </TouchableOpacity>
+          ))}
+          <Text style={styles.dateLabel}>{formatDate(date)}</Text>
+        </View>
         <Input
-          label="Purchase Date"
+          label="Or enter date manually"
           value={date}
           onChangeText={setDate}
           placeholder="YYYY-MM-DD"
@@ -319,6 +336,8 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: 15, fontWeight: '800', color: '#374151', marginBottom: 10, marginTop: 8 },
   emptyText: { color: '#9ca3af', textAlign: 'center' },
   presetHint: { color: '#1d4ed8', fontSize: 12, marginTop: 8, fontWeight: '600' },
+  dateRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
+  dateLabel: { fontSize: 13, color: '#6b7280', marginLeft: 8 },
   chips: { flexDirection: 'row', gap: 8 },
   chip: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 20, backgroundColor: '#f1f5f9', borderWidth: 1.5, borderColor: '#d1d5db' },
   chipActive: { backgroundColor: '#0f4c81', borderColor: '#0f4c81' },

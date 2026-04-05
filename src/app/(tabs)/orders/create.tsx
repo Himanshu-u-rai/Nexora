@@ -30,7 +30,7 @@ export default function CreateOrderScreen() {
   const router = useRouter();
   const { shops, fetchShops } = useShopStore();
   const { variants, fetchVariants } = useVariantStore();
-  const { addOrder, selectedDate } = useOrderStore();
+  const { addOrder, selectedDate, setSelectedDate } = useOrderStore();
 
   const [selectedShopId, setSelectedShopId] = useState<number | null>(null);
   const [shopSearch, setShopSearch] = useState('');
@@ -155,6 +155,9 @@ export default function CreateOrderScreen() {
           price: getPriceNum(c),
         })),
       });
+      if (orderDate !== selectedDate) {
+        setSelectedDate(orderDate);
+      }
       router.back();
     } catch (e: any) {
       Alert.alert('Error', e?.message || 'Could not save order');

@@ -100,10 +100,16 @@ export default function AccountsScreen() {
         </TouchableOpacity>
       </View>
       {shops.filter((s) => s.balance > 0).slice(0, 5).map((shop) => (
-        <Card key={shop.id} style={styles.ledgerRow}>
-          <Text style={styles.partyName}>{shop.name}</Text>
-          <Text style={styles.amountGreen}>{formatCurrency(shop.balance)}</Text>
-        </Card>
+        <TouchableOpacity
+          key={shop.id}
+          onPress={() => router.push(`/(tabs)/shops/${shop.id}`)}
+          activeOpacity={0.7}
+        >
+          <Card style={styles.ledgerRow}>
+            <Text style={styles.partyName}>{shop.name}</Text>
+            <Text style={styles.amountGreen}>{formatCurrency(shop.balance)}</Text>
+          </Card>
+        </TouchableOpacity>
       ))}
       {shops.filter((s) => s.balance > 0).length === 0 && (
         <Card>
@@ -121,10 +127,16 @@ export default function AccountsScreen() {
         </TouchableOpacity>
       </View>
       {suppliers.filter((s) => s.balance > 0).slice(0, 5).map((sup) => (
-        <Card key={sup.id} style={styles.ledgerRow}>
-          <Text style={styles.partyName}>{sup.name}</Text>
-          <Text style={styles.amountRed}>{formatCurrency(sup.balance)}</Text>
-        </Card>
+        <TouchableOpacity
+          key={sup.id}
+          onPress={() => router.push(`/suppliers/${sup.id}`)}
+          activeOpacity={0.7}
+        >
+          <Card style={styles.ledgerRow}>
+            <Text style={styles.partyName}>{sup.name}</Text>
+            <Text style={styles.amountRed}>{formatCurrency(sup.balance)}</Text>
+          </Card>
+        </TouchableOpacity>
       ))}
       {suppliers.filter((s) => s.balance > 0).length === 0 && (
         <Card>

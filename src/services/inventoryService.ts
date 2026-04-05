@@ -205,7 +205,7 @@ export async function getLowStockItems(
     SELECT i.*, pv.name as variantName, pv.unit
     FROM Inventory i
     JOIN ProductVariant pv ON pv.id = i.variantId AND pv.tenantId = i.tenantId
-    WHERE i.stock <= i.lowStockThreshold
+    WHERE i.stock < i.lowStockThreshold
       AND i.tenantId = ?
     ORDER BY i.stock ASC;
   `, [tenantId]);

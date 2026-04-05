@@ -9,8 +9,22 @@ const DEFAULT_TENANT_NAME = 'Default Business';
 
 type TableInfo = { name: string; pk: number };
 
+const VALID_TABLE_NAMES = new Set([
+  'Tenant', 'AppMeta', 'Shop', 'ProductVariant', 'OrderTable', 'OrderItem',
+  'Supplier', 'SupplierPurchase', 'SupplierCrateEntry', 'ShopVariantPrice',
+  'SupplierVariantPrice', 'PurchaseItem', 'Inventory', 'InventoryDiscard',
+  'TransactionTable', 'Invoice', 'Settings',
+]);
+
+function assertValidTableName(tableName: string): void {
+  if (!VALID_TABLE_NAMES.has(tableName)) {
+    throw new Error(`Unknown table name: ${tableName}`);
+  }
+}
+
 function ensureColumn(tableName: string, columnName: string, sql: string) {
-  const columns = db.getAllSync<{ name: string }>(`PRAGMA table_info(${tableName});`);
+  assertValidTableName(tableName);
+  const columns = db.getAllSync<{ name: string }>(`PRAGMA table_info("${tableName}");`);
   const hasColumn = columns.some((column) => column.name === columnName);
   if (!hasColumn) {
     db.execSync(sql);
@@ -26,12 +40,14 @@ function hasTable(tableName: string): boolean {
 }
 
 function tableInfo(tableName: string): TableInfo[] {
-  return db.getAllSync<TableInfo>(`PRAGMA table_info(${tableName});`);
+  assertValidTableName(tableName);
+  return db.getAllSync<TableInfo>(`PRAGMA table_info("${tableName}");`);
 }
 
 function hasUniqueIndex(tableName: string, expectedColumns: string[]): boolean {
+  assertValidTableName(tableName);
   const indexes = db.getAllSync<{ name: string; unique: number }>(
-    `PRAGMA index_list(${tableName});`
+    `PRAGMA index_list("${tableName}");`
   );
 
   return indexes.some((index) => {
@@ -52,13 +68,14 @@ function hasUniqueIndex(tableName: string, expectedColumns: string[]): boolean {
 }
 
 function ensureTenantColumn(tableName: string) {
+  assertValidTableName(tableName);
   ensureColumn(
     tableName,
     'tenantId',
-    `ALTER TABLE ${tableName} ADD COLUMN tenantId INTEGER NOT NULL DEFAULT ${DEFAULT_TENANT_ID};`
+    `ALTER TABLE "${tableName}" ADD COLUMN tenantId INTEGER NOT NULL DEFAULT ${DEFAULT_TENANT_ID};`
   );
   db.runSync(
-    `UPDATE ${tableName} SET tenantId = ${DEFAULT_TENANT_ID} WHERE tenantId IS NULL;`
+    `UPDATE "${tableName}" SET tenantId = ${DEFAULT_TENANT_ID} WHERE tenantId IS NULL;`
   );
 }
 
@@ -125,7 +142,7 @@ function rebuildVariantTableIfNeeded() {
   }
 
   const indexList = db.getAllSync<{ name: string; unique: number }>(
-    'PRAGMA index_list(ProductVariant);'
+    'PRAGMA index_list("ProductVariant");'
   );
 
   let hasLegacyGlobalUniqueName = false;

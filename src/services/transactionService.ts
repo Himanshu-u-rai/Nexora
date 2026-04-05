@@ -157,7 +157,42 @@ export async function deleteTransaction(
   tenantIdArg?: number
 ): Promise<void> {
   const tenantId = requireTenantId(tenantIdArg);
-  await db.runAsync('DELETE FROM TransactionTable WHERE tenantId = ? AND id = ?;', [tenantId, id]);
+
+  await db.withTransactionAsync(async () => {
+    const txn = db;
+    const existing = await txn.getFirstAsync<Transaction>(
+      `SELECT id, partyType, partyId, type, amount, note, date
+       FROM TransactionTable WHERE tenantId = ? AND id = ?;`,
+      [tenantId, id]
+    );
+
+    if (!existing) {
+      return;
+    }
+
+    if (existing.partyType === 'SHOP' && existing.partyId) {
+      // DEBIT on shop = balance increased (order delivered); reverse by subtracting
+      // CREDIT on shop = balance decreased (payment received); reverse by adding
+      const reversal = existing.type === 'DEBIT' ? -existing.amount : existing.amount;
+      await txn.runAsync(
+        'UPDATE Shop SET balance = balance + ? WHERE tenantId = ? AND id = ?;',
+        [reversal, tenantId, existing.partyId]
+      );
+    } else if (existing.partyType === 'SUPPLIER' && existing.partyId) {
+      // CREDIT on supplier = balance increased (purchase); reverse by subtracting
+      // DEBIT on supplier = balance decreased (payment sent); reverse by adding
+      const reversal = existing.type === 'CREDIT' ? -existing.amount : existing.amount;
+      await txn.runAsync(
+        'UPDATE Supplier SET balance = balance + ? WHERE tenantId = ? AND id = ?;',
+        [reversal, tenantId, existing.partyId]
+      );
+    }
+
+    await txn.runAsync(
+      'DELETE FROM TransactionTable WHERE tenantId = ? AND id = ?;',
+      [tenantId, id]
+    );
+  });
 }
 
 export async function recordShopPayment(

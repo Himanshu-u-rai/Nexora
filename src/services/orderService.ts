@@ -267,6 +267,8 @@ export async function updateOrder(
 
 export async function deleteOrder(id: number, tenantIdArg?: number): Promise<void> {
   const tenantId = requireTenantId(tenantIdArg);
+  let invoicePathToDelete: string | null = null;
+
   await db.withTransactionAsync(async () => {
     const txn = db;
     const existing = await txn.getFirstAsync<{ status: Order['status'] }>(
@@ -281,8 +283,20 @@ export async function deleteOrder(id: number, tenantIdArg?: number): Promise<voi
       throw new Error('Delivered orders cannot be deleted');
     }
 
+    const invoice = await txn.getFirstAsync<{ filePath: string }>(
+      'SELECT filePath FROM Invoice WHERE tenantId = ? AND orderId = ?;',
+      [tenantId, id]
+    );
+    invoicePathToDelete = invoice?.filePath ?? null;
+
     await txn.runAsync('DELETE FROM OrderTable WHERE tenantId = ? AND id = ?;', [tenantId, id]);
   });
+
+  if (invoicePathToDelete) {
+    try {
+      await FileSystem.deleteAsync(invoicePathToDelete, { idempotent: true });
+    } catch {}
+  }
 }
 
 export async function markOrderDelivered(

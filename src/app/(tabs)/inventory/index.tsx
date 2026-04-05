@@ -93,15 +93,16 @@ export default function InventoryScreen() {
       }
     }
 
+    if (modal.type === 'discard' && !discardReason.trim()) {
+      Alert.alert('Invalid', 'Please add a discard reason');
+      return;
+    }
+
     setSaving(true);
     try {
       if (modal.type === 'add') {
         await addStock(modal.item.variantId, val);
       } else if (modal.type === 'discard') {
-        if (!discardReason.trim()) {
-          Alert.alert('Invalid', 'Please add a discard reason');
-          return;
-        }
         await discardStock(
           modal.item.variantId,
           val,
@@ -126,7 +127,7 @@ export default function InventoryScreen() {
   const displayData = filter === 'low' ? lowStockItems : inventory;
 
   const renderItem = ({ item }: { item: InventoryItem }) => {
-    const isLow = item.stock <= item.lowStockThreshold;
+    const isLow = item.stock < item.lowStockThreshold;
     return (
       <Card>
         <View style={styles.itemRow}>
